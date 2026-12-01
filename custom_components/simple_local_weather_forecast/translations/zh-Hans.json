@@ -1,0 +1,215 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "本地简易天气预报",
+        "description": "配置本地传感器，通过 Zambretti 和 Sager 算法离线计算短期天气预报。",
+        "data": {
+          "name": "气象站名称",
+          "pressure_entity": "气压传感器",
+          "pressure_type": "气压传感器类型",
+          "temperature_entity": "温度传感器",
+          "humidity_entity": "湿度传感器",
+          "forecast_engine": "预报引擎",
+          "wind_speed_entity": "风速传感器（可选）",
+          "wind_bearing_entity": "风向传感器（可选）",
+          "rain_entity": "降雨传感器（可选）",
+          "illuminance_entity": "光照传感器（可选）",
+          "uv_entity": "紫外线指数传感器（可选）"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "配置本地气象站",
+        "description": "调整可选传感器、预报引擎和本地气压校准参数。",
+        "data": {
+          "pressure_type": "气压传感器类型",
+          "forecast_engine": "预报引擎",
+          "wind_speed_entity": "风速传感器（可选）",
+          "wind_bearing_entity": "风向传感器（可选）",
+          "rain_entity": "降雨传感器（可选）",
+          "illuminance_entity": "光照传感器（可选）",
+          "uv_entity": "紫外线指数传感器（可选）",
+          "elevation": "自定义海拔高度（可选，默认使用 HA 海拔）",
+          "pressure_min": "Zambretti 最低海平面气压",
+          "pressure_max": "Zambretti 最高海平面气压",
+          "lux_sunny_threshold": "晴空光照阈值",
+          "storm_drop_threshold": "风暴预警气压降幅（每3小时）"
+        }
+      }
+    },
+    "error": {
+      "invalid_pressure_range": "最高气压必须比最低气压至少高 20 hPa。"
+    }
+  },
+  "selector": {
+    "pressure_type": {
+      "options": {
+        "absolute": "绝对气压（测站气压）",
+        "relative": "相对气压（海平面气压）"
+      }
+    },
+    "forecast_engine": {
+      "options": {
+        "auto": "自动（有风向风速时用 Sager，否则用 Zambretti）",
+        "zambretti": "Zambretti 预报算法",
+        "sager": "Sager 气象预测算法"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "forecast": {
+        "name": "天气预报",
+        "state": {
+          "settled_fine": "持续晴好",
+          "fine_weather": "天气晴好",
+          "becoming_fine": "转为晴好",
+          "fine_becoming_less_settled": "晴好，趋于不稳定",
+          "fine_possible_showers": "晴好，可能有阵雨",
+          "fairly_fine_improving": "较晴好，继续好转",
+          "fairly_fine_possible_showers_early": "较晴好，前期可能有阵雨",
+          "fairly_fine_showers_later": "较晴好，稍后有阵雨",
+          "showery_early_improving": "前期阵雨，随后好转",
+          "changeable_mending": "多变，逐渐好转",
+          "fairly_fine_showers_likely": "较晴好，可能有阵雨",
+          "rather_unsettled_clearing_later": "较不稳定，稍后转晴",
+          "unsettled_probably_improving": "不稳定，可能好转",
+          "showery_bright_intervals": "阵雨间有晴朗时段",
+          "showery_becoming_more_unsettled": "阵雨，趋于更加不稳定",
+          "changeable_some_rain": "多变，局部有雨",
+          "unsettled_short_fine_intervals": "不稳定，短暂转晴",
+          "unsettled_rain_later": "不稳定，稍后有雨",
+          "unsettled_some_rain": "不稳定，有小雨",
+          "mostly_very_unsettled": "大部非常不稳定",
+          "occasional_rain_worsening": "偶有降雨，天气转坏",
+          "rain_at_times_very_unsettled": "间歇降雨，非常不稳定",
+          "rain_at_frequent_intervals": "频繁降雨",
+          "very_unsettled_rain": "极不稳定，有雨",
+          "stormy_may_improve": "暴风雨，可能好转",
+          "stormy_much_rain": "暴风雨，强降雨",
+          "fair_cool": "晴朗凉爽",
+          "fair_warm": "晴朗温暖",
+          "fair_improving": "晴好，持续改善",
+          "fair_becoming_warmer": "晴好，逐渐转暖",
+          "fair_clouds_increasing": "晴转多云",
+          "cloudy_cool": "多云凉爽",
+          "unsettled_clearing": "不稳定，很快转晴",
+          "unsettled_showers": "不稳定并伴有阵雨",
+          "rain_likely": "很可能降雨",
+          "rain_and_wind": "风雨交加",
+          "storm_approaching": "风暴临近",
+          "gale_storm": "大风及强风暴"
+        }
+      },
+      "zambretti_forecast": {
+        "name": "Zambretti 预报",
+        "state": {
+          "settled_fine": "持续晴好",
+          "fine_weather": "天气晴好",
+          "becoming_fine": "转为晴好",
+          "fine_becoming_less_settled": "晴好，趋于不稳定",
+          "fine_possible_showers": "晴好，可能有阵雨",
+          "fairly_fine_improving": "较晴好，继续好转",
+          "fairly_fine_possible_showers_early": "较晴好，前期可能有阵雨",
+          "fairly_fine_showers_later": "较晴好，稍后有阵雨",
+          "showery_early_improving": "前期阵雨，随后好转",
+          "changeable_mending": "多变，逐渐好转",
+          "fairly_fine_showers_likely": "较晴好，可能有阵雨",
+          "rather_unsettled_clearing_later": "较不稳定，稍后转晴",
+          "unsettled_probably_improving": "不稳定，可能好转",
+          "showery_bright_intervals": "阵雨间有晴朗时段",
+          "showery_becoming_more_unsettled": "阵雨，趋于更加不稳定",
+          "changeable_some_rain": "多变，局部有雨",
+          "unsettled_short_fine_intervals": "不稳定，短暂转晴",
+          "unsettled_rain_later": "不稳定，稍后有雨",
+          "unsettled_some_rain": "不稳定，有小雨",
+          "mostly_very_unsettled": "大部非常不稳定",
+          "occasional_rain_worsening": "偶有降雨，天气转坏",
+          "rain_at_times_very_unsettled": "间歇降雨，非常不稳定",
+          "rain_at_frequent_intervals": "频繁降雨",
+          "very_unsettled_rain": "极不稳定，有雨",
+          "stormy_may_improve": "暴风雨，可能好转",
+          "stormy_much_rain": "暴风雨，强降雨"
+        }
+      },
+      "zambretti_code": {
+        "name": "Zambretti 代码"
+      },
+      "sager_forecast": {
+        "name": "Sager 预报",
+        "state": {
+          "fair_cool": "晴朗凉爽",
+          "fair_warm": "晴朗温暖",
+          "fair_improving": "晴好，持续改善",
+          "fair_becoming_warmer": "晴好，逐渐转暖",
+          "fair_clouds_increasing": "晴转多云",
+          "cloudy_cool": "多云凉爽",
+          "unsettled_clearing": "不稳定，很快转晴",
+          "unsettled_showers": "不稳定并伴有阵雨",
+          "rain_likely": "很可能降雨",
+          "rain_and_wind": "风雨交加",
+          "storm_approaching": "风暴临近",
+          "gale_storm": "大风及强风暴"
+        }
+      },
+      "sea_level_pressure": {
+        "name": "海平面气压"
+      },
+      "pressure_trend": {
+        "name": "气压趋势"
+      },
+      "pressure_trend_state": {
+        "name": "气压变化状态",
+        "state": {
+          "rising_rapidly": "快速上升",
+          "rising": "上升",
+          "steady": "稳定",
+          "falling": "下降",
+          "falling_rapidly": "快速下降"
+        }
+      },
+      "dew_point": {
+        "name": "露点温度"
+      },
+      "apparent_temperature": {
+        "name": "体感温度"
+      },
+      "wet_bulb_temperature": {
+        "name": "湿球温度"
+      },
+      "absolute_humidity": {
+        "name": "绝对湿度"
+      },
+      "cloud_base": {
+        "name": "估算云底高度"
+      },
+      "comfort_level": {
+        "name": "热舒适度",
+        "state": {
+          "freezing": "严寒",
+          "cold": "寒冷",
+          "cool": "凉爽",
+          "comfortable": "舒适",
+          "warm": "温暖",
+          "hot": "炎热",
+          "extreme_heat": "酷热"
+        }
+      }
+    },
+    "binary_sensor": {
+      "storm_alert": {
+        "name": "风暴预警"
+      },
+      "frost_risk": {
+        "name": "霜冻风险"
+      },
+      "fog_risk": {
+        "name": "大雾风险"
+      }
+    }
+  }
+}

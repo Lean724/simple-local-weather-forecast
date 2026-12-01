@@ -1,0 +1,215 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Простой локальный прогноз погоды",
+        "description": "Настройте локальные датчики для автономного краткосрочного прогноза погоды по Замбретти и Сагеру.",
+        "data": {
+          "name": "Название станции",
+          "pressure_entity": "Датчик атмосферного давления",
+          "pressure_type": "Тип датчика давления",
+          "temperature_entity": "Датчик температуры",
+          "humidity_entity": "Датчик влажности",
+          "forecast_engine": "Модель прогноза",
+          "wind_speed_entity": "Датчик скорости ветра (необязательно)",
+          "wind_bearing_entity": "Датчик направления ветра (необязательно)",
+          "rain_entity": "Датчик дождя (необязательно)",
+          "illuminance_entity": "Датчик освещённости (необязательно)",
+          "uv_entity": "Датчик УФ-индекса (необязательно)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Настройка локальной метеостанции",
+        "description": "Настройте дополнительные датчики, модель прогноза и калибровку барометра.",
+        "data": {
+          "pressure_type": "Тип датчика давления",
+          "forecast_engine": "Модель прогноза",
+          "wind_speed_entity": "Датчик скорости ветра (необязательно)",
+          "wind_bearing_entity": "Датчик направления ветра (необязательно)",
+          "rain_entity": "Датчик дождя (необязательно)",
+          "illuminance_entity": "Датчик освещённости (необязательно)",
+          "uv_entity": "Датчик УФ-индекса (необязательно)",
+          "elevation": "Высота над уровнем моря (необязательно, по умолчанию из HA)",
+          "pressure_min": "Мин. давление Замбретти (на уровне моря)",
+          "pressure_max": "Макс. давление Замбретти (на уровне моря)",
+          "lux_sunny_threshold": "Порог освещённости для ясной погоды",
+          "storm_drop_threshold": "Падение давления для штормового предупреждения (за 3 ч)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pressure_range": "Максимальное давление должно превышать минимальное минимум на 20 гПа."
+    }
+  },
+  "selector": {
+    "pressure_type": {
+      "options": {
+        "absolute": "Абсолютное (давление станции)",
+        "relative": "Относительное (на уровне моря)"
+      }
+    },
+    "forecast_engine": {
+      "options": {
+        "auto": "Автоматически (Сагер при ветре, иначе Замбретти)",
+        "zambretti": "Прогноз Замбретти",
+        "sager": "Прогноз Сагера"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "forecast": {
+        "name": "Прогноз",
+        "state": {
+          "settled_fine": "Устойчивая ясная погода",
+          "fine_weather": "Хорошая погода",
+          "becoming_fine": "Улучшение погоды",
+          "fine_becoming_less_settled": "Ясно, но менее устойчиво",
+          "fine_possible_showers": "Хорошо, возможны кратковременные дожди",
+          "fairly_fine_improving": "Довольно ясно, улучшение",
+          "fairly_fine_possible_showers_early": "Довольно ясно, возможны дожди вначале",
+          "fairly_fine_showers_later": "Довольно ясно, позже дожди",
+          "showery_early_improving": "Вначале дожди, затем улучшение",
+          "changeable_mending": "Переменчиво, с улучшением",
+          "fairly_fine_showers_likely": "Довольно ясно, вероятны дожди",
+          "rather_unsettled_clearing_later": "Довольно неустойчиво, позже прояснение",
+          "unsettled_probably_improving": "Неустойчиво, вероятно улучшение",
+          "showery_bright_intervals": "Дожди с прояснениями",
+          "showery_becoming_more_unsettled": "Дожди, усиление неустойчивости",
+          "changeable_some_rain": "Переменчиво, небольшой дождь",
+          "unsettled_short_fine_intervals": "Неустойчиво, короткие прояснения",
+          "unsettled_rain_later": "Неустойчиво, позже дождь",
+          "unsettled_some_rain": "Неустойчиво, временами дождь",
+          "mostly_very_unsettled": "Преимущественно очень неустойчиво",
+          "occasional_rain_worsening": "Временами дождь, ухудшение",
+          "rain_at_times_very_unsettled": "Временами дождь, очень неустойчиво",
+          "rain_at_frequent_intervals": "Частые дожди",
+          "very_unsettled_rain": "Очень неустойчиво, дождь",
+          "stormy_may_improve": "Штормовая погода, возможно улучшение",
+          "stormy_much_rain": "Шторм, сильный дождь",
+          "fair_cool": "Ясно и прохладно",
+          "fair_warm": "Ясно и тепло",
+          "fair_improving": "Ясно, улучшение",
+          "fair_becoming_warmer": "Ясно, потепление",
+          "fair_clouds_increasing": "Ясно, увеличение облачности",
+          "cloudy_cool": "Облачно и прохладно",
+          "unsettled_clearing": "Неустойчиво, скоро прояснение",
+          "unsettled_showers": "Неустойчиво, кратковременные дожди",
+          "rain_likely": "Вероятен дождь",
+          "rain_and_wind": "Дождь и сильный ветер",
+          "storm_approaching": "Приближается шторм",
+          "gale_storm": "Штормовой ветер и сильная буря"
+        }
+      },
+      "zambretti_forecast": {
+        "name": "Прогноз Замбретти",
+        "state": {
+          "settled_fine": "Устойчивая ясная погода",
+          "fine_weather": "Хорошая погода",
+          "becoming_fine": "Улучшение погоды",
+          "fine_becoming_less_settled": "Ясно, но менее устойчиво",
+          "fine_possible_showers": "Хорошо, возможны кратковременные дожди",
+          "fairly_fine_improving": "Довольно ясно, улучшение",
+          "fairly_fine_possible_showers_early": "Довольно ясно, возможны дожди вначале",
+          "fairly_fine_showers_later": "Довольно ясно, позже дожди",
+          "showery_early_improving": "Вначале дожди, затем улучшение",
+          "changeable_mending": "Переменчиво, с улучшением",
+          "fairly_fine_showers_likely": "Довольно ясно, вероятны дожди",
+          "rather_unsettled_clearing_later": "Довольно неустойчиво, позже прояснение",
+          "unsettled_probably_improving": "Неустойчиво, вероятно улучшение",
+          "showery_bright_intervals": "Дожди с прояснениями",
+          "showery_becoming_more_unsettled": "Дожди, усиление неустойчивости",
+          "changeable_some_rain": "Переменчиво, небольшой дождь",
+          "unsettled_short_fine_intervals": "Неустойчиво, короткие прояснения",
+          "unsettled_rain_later": "Неустойчиво, позже дождь",
+          "unsettled_some_rain": "Неустойчиво, временами дождь",
+          "mostly_very_unsettled": "Преимущественно очень неустойчиво",
+          "occasional_rain_worsening": "Временами дождь, ухудшение",
+          "rain_at_times_very_unsettled": "Временами дождь, очень неустойчиво",
+          "rain_at_frequent_intervals": "Частые дожди",
+          "very_unsettled_rain": "Очень неустойчиво, дождь",
+          "stormy_may_improve": "Штормовая погода, возможно улучшение",
+          "stormy_much_rain": "Шторм, сильный дождь"
+        }
+      },
+      "zambretti_code": {
+        "name": "Код Замбретти"
+      },
+      "sager_forecast": {
+        "name": "Прогноз Сагера",
+        "state": {
+          "fair_cool": "Ясно и прохладно",
+          "fair_warm": "Ясно и тепло",
+          "fair_improving": "Ясно, улучшение",
+          "fair_becoming_warmer": "Ясно, потепление",
+          "fair_clouds_increasing": "Ясно, увеличение облачности",
+          "cloudy_cool": "Облачно и прохладно",
+          "unsettled_clearing": "Неустойчиво, скоро прояснение",
+          "unsettled_showers": "Неустойчиво, кратковременные дожди",
+          "rain_likely": "Вероятен дождь",
+          "rain_and_wind": "Дождь и сильный ветер",
+          "storm_approaching": "Приближается шторм",
+          "gale_storm": "Штормовой ветер и сильная буря"
+        }
+      },
+      "sea_level_pressure": {
+        "name": "Давление на уровне моря"
+      },
+      "pressure_trend": {
+        "name": "Тенденция давления"
+      },
+      "pressure_trend_state": {
+        "name": "Состояние тенденции давления",
+        "state": {
+          "rising_rapidly": "Быстро растёт",
+          "rising": "Растёт",
+          "steady": "Стабильное",
+          "falling": "Падает",
+          "falling_rapidly": "Быстро падает"
+        }
+      },
+      "dew_point": {
+        "name": "Точка росы"
+      },
+      "apparent_temperature": {
+        "name": "Ощущаемая температура"
+      },
+      "wet_bulb_temperature": {
+        "name": "Температура влажного термометра"
+      },
+      "absolute_humidity": {
+        "name": "Абсолютная влажность"
+      },
+      "cloud_base": {
+        "name": "Расчётная нижняя граница облаков"
+      },
+      "comfort_level": {
+        "name": "Тепловой комфорт",
+        "state": {
+          "freezing": "Морозно",
+          "cold": "Холодно",
+          "cool": "Прохладно",
+          "comfortable": "Комфортно",
+          "warm": "Тепло",
+          "hot": "Жарко",
+          "extreme_heat": "Сильная жара"
+        }
+      }
+    },
+    "binary_sensor": {
+      "storm_alert": {
+        "name": "Штормовое предупреждение"
+      },
+      "frost_risk": {
+        "name": "Риск заморозков"
+      },
+      "fog_risk": {
+        "name": "Риск тумана"
+      }
+    }
+  }
+}

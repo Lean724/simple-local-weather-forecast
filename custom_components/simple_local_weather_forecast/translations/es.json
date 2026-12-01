@@ -1,0 +1,215 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Simple Local Weather Forecast",
+        "description": "Configurá tus sensores locales para calcular pronósticos meteorológicos offline con Zambretti y Sager.",
+        "data": {
+          "name": "Nombre de la estación",
+          "pressure_entity": "Sensor de presión atmosférica",
+          "pressure_type": "Tipo de sensor de presión",
+          "temperature_entity": "Sensor de temperatura",
+          "humidity_entity": "Sensor de humedad",
+          "forecast_engine": "Motor de pronóstico",
+          "wind_speed_entity": "Sensor de velocidad del viento (opcional)",
+          "wind_bearing_entity": "Sensor de dirección del viento (opcional)",
+          "rain_entity": "Sensor de lluvia (opcional)",
+          "illuminance_entity": "Sensor de luminosidad (opcional)",
+          "uv_entity": "Sensor de índice UV (opcional)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurar estación meteorológica local",
+        "description": "Ajustá sensores opcionales, motor de pronóstico y calibración barométrica local.",
+        "data": {
+          "pressure_type": "Tipo de sensor de presión",
+          "forecast_engine": "Motor de pronóstico",
+          "wind_speed_entity": "Sensor de velocidad del viento (opcional)",
+          "wind_bearing_entity": "Sensor de dirección del viento (opcional)",
+          "rain_entity": "Sensor de lluvia (opcional)",
+          "illuminance_entity": "Sensor de luminosidad (opcional)",
+          "uv_entity": "Sensor de índice UV (opcional)",
+          "elevation": "Altitud manual (opcional, usa la de HA por defecto)",
+          "pressure_min": "Presión mínima de Zambretti (nivel del mar)",
+          "pressure_max": "Presión máxima de Zambretti (nivel del mar)",
+          "lux_sunny_threshold": "Umbral de luminosidad para despejado",
+          "storm_drop_threshold": "Caída de presión para alerta de tormenta (en 3h)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pressure_range": "La presión máxima debe ser al menos 20 hPa superior a la presión mínima."
+    }
+  },
+  "selector": {
+    "pressure_type": {
+      "options": {
+        "absolute": "Absoluta (presión de estación)",
+        "relative": "Relativa (presión a nivel del mar)"
+      }
+    },
+    "forecast_engine": {
+      "options": {
+        "auto": "Automático (Sager con viento, Zambretti sin viento)",
+        "zambretti": "Zambretti Forecaster",
+        "sager": "Sager Weathercaster"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "forecast": {
+        "name": "Pronóstico",
+        "state": {
+          "settled_fine": "Estable y despejado",
+          "fine_weather": "Buen tiempo",
+          "becoming_fine": "Mejorando a buen tiempo",
+          "fine_becoming_less_settled": "Bueno, volviéndose menos estable",
+          "fine_possible_showers": "Bueno, posibles chaparrones",
+          "fairly_fine_improving": "Bastante bueno, mejorando",
+          "fairly_fine_possible_showers_early": "Bastante bueno, posibles chaparrones al inicio",
+          "fairly_fine_showers_later": "Bastante bueno, chaparrones más tarde",
+          "showery_early_improving": "Chaparrones al inicio, mejorando",
+          "changeable_mending": "Variable, mejorando",
+          "fairly_fine_showers_likely": "Bastante bueno, chaparrones probables",
+          "rather_unsettled_clearing_later": "Algo inestable, despejando más tarde",
+          "unsettled_probably_improving": "Inestable, probablemente mejorando",
+          "showery_bright_intervals": "Chaparrones con claros",
+          "showery_becoming_more_unsettled": "Chaparrones, volviéndose más inestable",
+          "changeable_some_rain": "Variable, algo de lluvia",
+          "unsettled_short_fine_intervals": "Inestable, breves momentos de buen tiempo",
+          "unsettled_rain_later": "Inestable, lluvia más tarde",
+          "unsettled_some_rain": "Inestable, algo de lluvia",
+          "mostly_very_unsettled": "Mayormente muy inestable",
+          "occasional_rain_worsening": "Lluvias ocasionales, empeorando",
+          "rain_at_times_very_unsettled": "Lluvias por momentos, muy inestable",
+          "rain_at_frequent_intervals": "Lluvias frecuentes",
+          "very_unsettled_rain": "Muy inestable, lluvia",
+          "stormy_may_improve": "Tormentoso, puede mejorar",
+          "stormy_much_rain": "Tormentoso, lluvia intensa",
+          "fair_cool": "Despejado y fresco",
+          "fair_warm": "Despejado y cálido",
+          "fair_improving": "Bueno, mejorando",
+          "fair_becoming_warmer": "Despejado, en ascenso térmico",
+          "fair_clouds_increasing": "Bueno, nubosidad en aumento",
+          "cloudy_cool": "Nublado y fresco",
+          "unsettled_clearing": "Inestable, despejando pronto",
+          "unsettled_showers": "Inestable con chaparrones",
+          "rain_likely": "Lluvia probable",
+          "rain_and_wind": "Lluvia y vientos fuertes",
+          "storm_approaching": "Tormenta acercándose",
+          "gale_storm": "Temporal y tormenta fuerte"
+        }
+      },
+      "zambretti_forecast": {
+        "name": "Pronóstico Zambretti",
+        "state": {
+          "settled_fine": "Estable y despejado",
+          "fine_weather": "Buen tiempo",
+          "becoming_fine": "Mejorando a buen tiempo",
+          "fine_becoming_less_settled": "Bueno, volviéndose menos estable",
+          "fine_possible_showers": "Bueno, posibles chaparrones",
+          "fairly_fine_improving": "Bastante bueno, mejorando",
+          "fairly_fine_possible_showers_early": "Bastante bueno, posibles chaparrones al inicio",
+          "fairly_fine_showers_later": "Bastante bueno, chaparrones más tarde",
+          "showery_early_improving": "Chaparrones al inicio, mejorando",
+          "changeable_mending": "Variable, mejorando",
+          "fairly_fine_showers_likely": "Bastante bueno, chaparrones probables",
+          "rather_unsettled_clearing_later": "Algo inestable, despejando más tarde",
+          "unsettled_probably_improving": "Inestable, probablemente mejorando",
+          "showery_bright_intervals": "Chaparrones con claros",
+          "showery_becoming_more_unsettled": "Chaparrones, volviéndose más inestable",
+          "changeable_some_rain": "Variable, algo de lluvia",
+          "unsettled_short_fine_intervals": "Inestable, breves momentos de buen tiempo",
+          "unsettled_rain_later": "Inestable, lluvia más tarde",
+          "unsettled_some_rain": "Inestable, algo de lluvia",
+          "mostly_very_unsettled": "Mayormente muy inestable",
+          "occasional_rain_worsening": "Lluvias ocasionales, empeorando",
+          "rain_at_times_very_unsettled": "Lluvias por momentos, muy inestable",
+          "rain_at_frequent_intervals": "Lluvias frecuentes",
+          "very_unsettled_rain": "Muy inestable, lluvia",
+          "stormy_may_improve": "Tormentoso, puede mejorar",
+          "stormy_much_rain": "Tormentoso, lluvia intensa"
+        }
+      },
+      "zambretti_code": {
+        "name": "Código Zambretti"
+      },
+      "sager_forecast": {
+        "name": "Pronóstico Sager",
+        "state": {
+          "fair_cool": "Despejado y fresco",
+          "fair_warm": "Despejado y cálido",
+          "fair_improving": "Bueno, mejorando",
+          "fair_becoming_warmer": "Despejado, en ascenso térmico",
+          "fair_clouds_increasing": "Bueno, nubosidad en aumento",
+          "cloudy_cool": "Nublado y fresco",
+          "unsettled_clearing": "Inestable, despejando pronto",
+          "unsettled_showers": "Inestable con chaparrones",
+          "rain_likely": "Lluvia probable",
+          "rain_and_wind": "Lluvia y vientos fuertes",
+          "storm_approaching": "Tormenta acercándose",
+          "gale_storm": "Temporal y tormenta fuerte"
+        }
+      },
+      "sea_level_pressure": {
+        "name": "Presión a nivel del mar"
+      },
+      "pressure_trend": {
+        "name": "Tendencia de presión"
+      },
+      "pressure_trend_state": {
+        "name": "Estado de tendencia barométrica",
+        "state": {
+          "rising_rapidly": "Subiendo rápido",
+          "rising": "Subiendo",
+          "steady": "Estable",
+          "falling": "Bajando",
+          "falling_rapidly": "Bajando rápido"
+        }
+      },
+      "dew_point": {
+        "name": "Punto de rocío"
+      },
+      "apparent_temperature": {
+        "name": "Sensación térmica"
+      },
+      "wet_bulb_temperature": {
+        "name": "Temperatura de bulbo húmedo"
+      },
+      "absolute_humidity": {
+        "name": "Humedad absoluta"
+      },
+      "cloud_base": {
+        "name": "Base estimada de nubes"
+      },
+      "comfort_level": {
+        "name": "Confort térmico",
+        "state": {
+          "freezing": "Helado",
+          "cold": "Frío",
+          "cool": "Fresco",
+          "comfortable": "Agradable",
+          "warm": "Cálido",
+          "hot": "Caluroso",
+          "extreme_heat": "Calor extremo"
+        }
+      }
+    },
+    "binary_sensor": {
+      "storm_alert": {
+        "name": "Alerta de tormenta"
+      },
+      "frost_risk": {
+        "name": "Riesgo de helada"
+      },
+      "fog_risk": {
+        "name": "Riesgo de niebla"
+      }
+    }
+  }
+}

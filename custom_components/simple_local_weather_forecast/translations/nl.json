@@ -1,0 +1,215 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Simple Local Weather Forecast",
+        "description": "Configureer lokale sensoren voor offline kortetermijnweersvoorspellingen met Zambretti en Sager.",
+        "data": {
+          "name": "Stationsnaam",
+          "pressure_entity": "Luchtdruksensor",
+          "pressure_type": "Type luchtdruksensor",
+          "temperature_entity": "Temperatuursensor",
+          "humidity_entity": "Luchtvochtigheidssensor",
+          "forecast_engine": "Voorspellingsmodel",
+          "wind_speed_entity": "Windsnelheidssensor (optioneel)",
+          "wind_bearing_entity": "Windrichtingssensor (optioneel)",
+          "rain_entity": "Regensensor (optioneel)",
+          "illuminance_entity": "Lichtsensor (optioneel)",
+          "uv_entity": "UV-indexsensor (optioneel)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lokale weerstation configureren",
+        "description": "Pas optionele sensoren, voorspellingsmodel en lokale barometerkalibratie aan.",
+        "data": {
+          "pressure_type": "Type luchtdruksensor",
+          "forecast_engine": "Voorspellingsmodel",
+          "wind_speed_entity": "Windsnelheidssensor (optioneel)",
+          "wind_bearing_entity": "Windrichtingssensor (optioneel)",
+          "rain_entity": "Regensensor (optioneel)",
+          "illuminance_entity": "Lichtsensor (optioneel)",
+          "uv_entity": "UV-indexsensor (optioneel)",
+          "elevation": "Hoogte overschrijven (optioneel, standaard HA-hoogte)",
+          "pressure_min": "Zambretti minimale luchtdruk (zeeniveau)",
+          "pressure_max": "Zambretti maximale luchtdruk (zeeniveau)",
+          "lux_sunny_threshold": "Lichtdrempel voor heldere hemel",
+          "storm_drop_threshold": "Luchtdrukdaling voor stormwaarschuwing (per 3u)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pressure_range": "De maximale luchtdruk moet minstens 20 hPa hoger zijn dan de minimale luchtdruk."
+    }
+  },
+  "selector": {
+    "pressure_type": {
+      "options": {
+        "absolute": "Absoluut (stationsdruk)",
+        "relative": "Relatief (zeeniveaudruk)"
+      }
+    },
+    "forecast_engine": {
+      "options": {
+        "auto": "Automatisch (Sager met wind, anders Zambretti)",
+        "zambretti": "Zambretti-voorspeller",
+        "sager": "Sager-weersvoorspeller"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "forecast": {
+        "name": "Voorspelling",
+        "state": {
+          "settled_fine": "Bestendig mooi weer",
+          "fine_weather": "Mooi weer",
+          "becoming_fine": "Wordt mooi weer",
+          "fine_becoming_less_settled": "Mooi, wordt minder bestendig",
+          "fine_possible_showers": "Mooi, mogelijk buien",
+          "fairly_fine_improving": "Redelijk mooi, verbeterend",
+          "fairly_fine_possible_showers_early": "Redelijk mooi, eerst mogelijk buien",
+          "fairly_fine_showers_later": "Redelijk mooi, later buien",
+          "showery_early_improving": "Eerst buien, later verbeterend",
+          "changeable_mending": "Wisselvallig, opknappend",
+          "fairly_fine_showers_likely": "Redelijk mooi, buien waarschijnlijk",
+          "rather_unsettled_clearing_later": "Vrij wisselvallig, later opklaringen",
+          "unsettled_probably_improving": "Wisselvallig, waarschijnlijk verbeterend",
+          "showery_bright_intervals": "Buien met opklaringen",
+          "showery_becoming_more_unsettled": "Buien, wordt wisselvalliger",
+          "changeable_some_rain": "Wisselvallig, enige regen",
+          "unsettled_short_fine_intervals": "Wisselvallig, korte droge perioden",
+          "unsettled_rain_later": "Wisselvallig, later regen",
+          "unsettled_some_rain": "Wisselvallig, wat regen",
+          "mostly_very_unsettled": "Meestal zeer wisselvallig",
+          "occasional_rain_worsening": "Af en toe regen, verslechterend",
+          "rain_at_times_very_unsettled": "Soms regen, zeer wisselvallig",
+          "rain_at_frequent_intervals": "Regelmatig regen",
+          "very_unsettled_rain": "Zeer wisselvallig, regen",
+          "stormy_may_improve": "Stormachtig, mogelijk verbetering",
+          "stormy_much_rain": "Stormachtig, veel regen",
+          "fair_cool": "Helder en koel",
+          "fair_warm": "Helder en warm",
+          "fair_improving": "Mooi, verbeterend",
+          "fair_becoming_warmer": "Mooi, wordt warmer",
+          "fair_clouds_increasing": "Mooi, toenemende bewolking",
+          "cloudy_cool": "Bewolkt en koel",
+          "unsettled_clearing": "Wisselvallig, spoedig opklarend",
+          "unsettled_showers": "Wisselvallig met buien",
+          "rain_likely": "Regen waarschijnlijk",
+          "rain_and_wind": "Regen en harde wind",
+          "storm_approaching": "Storm op komst",
+          "gale_storm": "Zware storm en harde wind"
+        }
+      },
+      "zambretti_forecast": {
+        "name": "Zambretti-voorspelling",
+        "state": {
+          "settled_fine": "Bestendig mooi weer",
+          "fine_weather": "Mooi weer",
+          "becoming_fine": "Wordt mooi weer",
+          "fine_becoming_less_settled": "Mooi, wordt minder bestendig",
+          "fine_possible_showers": "Mooi, mogelijk buien",
+          "fairly_fine_improving": "Redelijk mooi, verbeterend",
+          "fairly_fine_possible_showers_early": "Redelijk mooi, eerst mogelijk buien",
+          "fairly_fine_showers_later": "Redelijk mooi, later buien",
+          "showery_early_improving": "Eerst buien, later verbeterend",
+          "changeable_mending": "Wisselvallig, opknappend",
+          "fairly_fine_showers_likely": "Redelijk mooi, buien waarschijnlijk",
+          "rather_unsettled_clearing_later": "Vrij wisselvallig, later opklaringen",
+          "unsettled_probably_improving": "Wisselvallig, waarschijnlijk verbeterend",
+          "showery_bright_intervals": "Buien met opklaringen",
+          "showery_becoming_more_unsettled": "Buien, wordt wisselvalliger",
+          "changeable_some_rain": "Wisselvallig, enige regen",
+          "unsettled_short_fine_intervals": "Wisselvallig, korte droge perioden",
+          "unsettled_rain_later": "Wisselvallig, later regen",
+          "unsettled_some_rain": "Wisselvallig, wat regen",
+          "mostly_very_unsettled": "Meestal zeer wisselvallig",
+          "occasional_rain_worsening": "Af en toe regen, verslechterend",
+          "rain_at_times_very_unsettled": "Soms regen, zeer wisselvallig",
+          "rain_at_frequent_intervals": "Regelmatig regen",
+          "very_unsettled_rain": "Zeer wisselvallig, regen",
+          "stormy_may_improve": "Stormachtig, mogelijk verbetering",
+          "stormy_much_rain": "Stormachtig, veel regen"
+        }
+      },
+      "zambretti_code": {
+        "name": "Zambretti-code"
+      },
+      "sager_forecast": {
+        "name": "Sager-voorspelling",
+        "state": {
+          "fair_cool": "Helder en koel",
+          "fair_warm": "Helder en warm",
+          "fair_improving": "Mooi, verbeterend",
+          "fair_becoming_warmer": "Mooi, wordt warmer",
+          "fair_clouds_increasing": "Mooi, toenemende bewolking",
+          "cloudy_cool": "Bewolkt en koel",
+          "unsettled_clearing": "Wisselvallig, spoedig opklarend",
+          "unsettled_showers": "Wisselvallig met buien",
+          "rain_likely": "Regen waarschijnlijk",
+          "rain_and_wind": "Regen en harde wind",
+          "storm_approaching": "Storm op komst",
+          "gale_storm": "Zware storm en harde wind"
+        }
+      },
+      "sea_level_pressure": {
+        "name": "Luchtdruk op zeeniveau"
+      },
+      "pressure_trend": {
+        "name": "Luchtdruktrend"
+      },
+      "pressure_trend_state": {
+        "name": "Status luchtdruktrend",
+        "state": {
+          "rising_rapidly": "Snel stijgend",
+          "rising": "Stijgend",
+          "steady": "Stabiel",
+          "falling": "Dalend",
+          "falling_rapidly": "Snel dalend"
+        }
+      },
+      "dew_point": {
+        "name": "Dauwpunt"
+      },
+      "apparent_temperature": {
+        "name": "Gevoelstemperatuur"
+      },
+      "wet_bulb_temperature": {
+        "name": "Natteboltemperatuur"
+      },
+      "absolute_humidity": {
+        "name": "Absolute luchtvochtigheid"
+      },
+      "cloud_base": {
+        "name": "Geschatte wolkenbasis"
+      },
+      "comfort_level": {
+        "name": "Thermisch comfort",
+        "state": {
+          "freezing": "Vriezend",
+          "cold": "Koud",
+          "cool": "Koel",
+          "comfortable": "Aangenaam",
+          "warm": "Warm",
+          "hot": "Heet",
+          "extreme_heat": "Extreme hitte"
+        }
+      }
+    },
+    "binary_sensor": {
+      "storm_alert": {
+        "name": "Stormwaarschuwing"
+      },
+      "frost_risk": {
+        "name": "Vorstrisico"
+      },
+      "fog_risk": {
+        "name": "Mistrisico"
+      }
+    }
+  }
+}

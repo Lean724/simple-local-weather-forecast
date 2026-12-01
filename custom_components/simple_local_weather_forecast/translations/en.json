@@ -1,0 +1,215 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Simple Local Weather Forecast",
+        "description": "Configure local sensors to compute offline Zambretti and Sager short-term weather forecasts.",
+        "data": {
+          "name": "Station Name",
+          "pressure_entity": "Atmospheric Pressure Sensor",
+          "pressure_type": "Pressure Sensor Type",
+          "temperature_entity": "Temperature Sensor",
+          "humidity_entity": "Humidity Sensor",
+          "forecast_engine": "Forecast Engine",
+          "wind_speed_entity": "Wind Speed Sensor (optional)",
+          "wind_bearing_entity": "Wind Direction Sensor (optional)",
+          "rain_entity": "Rain Sensor (optional)",
+          "illuminance_entity": "Illuminance Sensor (optional)",
+          "uv_entity": "UV Index Sensor (optional)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure Local Weather Station",
+        "description": "Adjust optional sensors, forecast engine, and local barometric calibration.",
+        "data": {
+          "pressure_type": "Pressure Sensor Type",
+          "forecast_engine": "Forecast Engine",
+          "wind_speed_entity": "Wind Speed Sensor (optional)",
+          "wind_bearing_entity": "Wind Direction Sensor (optional)",
+          "rain_entity": "Rain Sensor (optional)",
+          "illuminance_entity": "Illuminance Sensor (optional)",
+          "uv_entity": "UV Index Sensor (optional)",
+          "elevation": "Elevation Override (optional, defaults to HA elevation)",
+          "pressure_min": "Zambretti Minimum Sea-Level Pressure",
+          "pressure_max": "Zambretti Maximum Sea-Level Pressure",
+          "lux_sunny_threshold": "Clear-Sky Illuminance Threshold",
+          "storm_drop_threshold": "Storm Alert Pressure Drop (per 3h)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pressure_range": "Maximum pressure must be at least 20 hPa higher than minimum pressure."
+    }
+  },
+  "selector": {
+    "pressure_type": {
+      "options": {
+        "absolute": "Absolute (station pressure)",
+        "relative": "Relative (sea-level pressure)"
+      }
+    },
+    "forecast_engine": {
+      "options": {
+        "auto": "Automatic (Sager with wind, Zambretti otherwise)",
+        "zambretti": "Zambretti Forecaster",
+        "sager": "Sager Weathercaster"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "forecast": {
+        "name": "Forecast",
+        "state": {
+          "settled_fine": "Settled fine",
+          "fine_weather": "Fine weather",
+          "becoming_fine": "Becoming fine",
+          "fine_becoming_less_settled": "Fine, becoming less settled",
+          "fine_possible_showers": "Fine, possible showers",
+          "fairly_fine_improving": "Fairly fine, improving",
+          "fairly_fine_possible_showers_early": "Fairly fine, possible showers early",
+          "fairly_fine_showers_later": "Fairly fine, showery later",
+          "showery_early_improving": "Showery early, improving",
+          "changeable_mending": "Changeable, mending",
+          "fairly_fine_showers_likely": "Fairly fine, showers likely",
+          "rather_unsettled_clearing_later": "Rather unsettled, clearing later",
+          "unsettled_probably_improving": "Unsettled, probably improving",
+          "showery_bright_intervals": "Showery, bright intervals",
+          "showery_becoming_more_unsettled": "Showery, becoming more unsettled",
+          "changeable_some_rain": "Changeable, some rain",
+          "unsettled_short_fine_intervals": "Unsettled, short fine intervals",
+          "unsettled_rain_later": "Unsettled, rain later",
+          "unsettled_some_rain": "Unsettled, some rain",
+          "mostly_very_unsettled": "Mostly very unsettled",
+          "occasional_rain_worsening": "Occasional rain, worsening",
+          "rain_at_times_very_unsettled": "Rain at times, very unsettled",
+          "rain_at_frequent_intervals": "Rain at frequent intervals",
+          "very_unsettled_rain": "Very unsettled, rain",
+          "stormy_may_improve": "Stormy, may improve",
+          "stormy_much_rain": "Stormy, much rain",
+          "fair_cool": "Fair and cool",
+          "fair_warm": "Fair and warm",
+          "fair_improving": "Fair, improving",
+          "fair_becoming_warmer": "Fair, becoming warmer",
+          "fair_clouds_increasing": "Fair, clouds increasing",
+          "cloudy_cool": "Cloudy and cool",
+          "unsettled_clearing": "Unsettled, clearing soon",
+          "unsettled_showers": "Unsettled with showers",
+          "rain_likely": "Rain likely",
+          "rain_and_wind": "Rain and strong winds",
+          "storm_approaching": "Storm approaching",
+          "gale_storm": "Gale and severe storm"
+        }
+      },
+      "zambretti_forecast": {
+        "name": "Zambretti Forecast",
+        "state": {
+          "settled_fine": "Settled fine",
+          "fine_weather": "Fine weather",
+          "becoming_fine": "Becoming fine",
+          "fine_becoming_less_settled": "Fine, becoming less settled",
+          "fine_possible_showers": "Fine, possible showers",
+          "fairly_fine_improving": "Fairly fine, improving",
+          "fairly_fine_possible_showers_early": "Fairly fine, possible showers early",
+          "fairly_fine_showers_later": "Fairly fine, showery later",
+          "showery_early_improving": "Showery early, improving",
+          "changeable_mending": "Changeable, mending",
+          "fairly_fine_showers_likely": "Fairly fine, showers likely",
+          "rather_unsettled_clearing_later": "Rather unsettled, clearing later",
+          "unsettled_probably_improving": "Unsettled, probably improving",
+          "showery_bright_intervals": "Showery, bright intervals",
+          "showery_becoming_more_unsettled": "Showery, becoming more unsettled",
+          "changeable_some_rain": "Changeable, some rain",
+          "unsettled_short_fine_intervals": "Unsettled, short fine intervals",
+          "unsettled_rain_later": "Unsettled, rain later",
+          "unsettled_some_rain": "Unsettled, some rain",
+          "mostly_very_unsettled": "Mostly very unsettled",
+          "occasional_rain_worsening": "Occasional rain, worsening",
+          "rain_at_times_very_unsettled": "Rain at times, very unsettled",
+          "rain_at_frequent_intervals": "Rain at frequent intervals",
+          "very_unsettled_rain": "Very unsettled, rain",
+          "stormy_may_improve": "Stormy, may improve",
+          "stormy_much_rain": "Stormy, much rain"
+        }
+      },
+      "zambretti_code": {
+        "name": "Zambretti Code"
+      },
+      "sager_forecast": {
+        "name": "Sager Forecast",
+        "state": {
+          "fair_cool": "Fair and cool",
+          "fair_warm": "Fair and warm",
+          "fair_improving": "Fair, improving",
+          "fair_becoming_warmer": "Fair, becoming warmer",
+          "fair_clouds_increasing": "Fair, clouds increasing",
+          "cloudy_cool": "Cloudy and cool",
+          "unsettled_clearing": "Unsettled, clearing soon",
+          "unsettled_showers": "Unsettled with showers",
+          "rain_likely": "Rain likely",
+          "rain_and_wind": "Rain and strong winds",
+          "storm_approaching": "Storm approaching",
+          "gale_storm": "Gale and severe storm"
+        }
+      },
+      "sea_level_pressure": {
+        "name": "Sea-Level Pressure"
+      },
+      "pressure_trend": {
+        "name": "Pressure Trend"
+      },
+      "pressure_trend_state": {
+        "name": "Pressure Trend State",
+        "state": {
+          "rising_rapidly": "Rising rapidly",
+          "rising": "Rising",
+          "steady": "Steady",
+          "falling": "Falling",
+          "falling_rapidly": "Falling rapidly"
+        }
+      },
+      "dew_point": {
+        "name": "Dew Point"
+      },
+      "apparent_temperature": {
+        "name": "Apparent Temperature"
+      },
+      "wet_bulb_temperature": {
+        "name": "Wet-Bulb Temperature"
+      },
+      "absolute_humidity": {
+        "name": "Absolute Humidity"
+      },
+      "cloud_base": {
+        "name": "Estimated Cloud Base"
+      },
+      "comfort_level": {
+        "name": "Thermal Comfort",
+        "state": {
+          "freezing": "Freezing",
+          "cold": "Cold",
+          "cool": "Cool",
+          "comfortable": "Comfortable",
+          "warm": "Warm",
+          "hot": "Hot",
+          "extreme_heat": "Extreme heat"
+        }
+      }
+    },
+    "binary_sensor": {
+      "storm_alert": {
+        "name": "Storm Alert"
+      },
+      "frost_risk": {
+        "name": "Frost Risk"
+      },
+      "fog_risk": {
+        "name": "Fog Risk"
+      }
+    }
+  }
+}

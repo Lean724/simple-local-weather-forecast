@@ -1,0 +1,215 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Simple Local Weather Forecast",
+        "description": "Skonfiguruj lokalne czujniki do obliczania krótkoterminowych prognoz pogody offline metodami Zambretti i Sagera.",
+        "data": {
+          "name": "Nazwa stacji",
+          "pressure_entity": "Czujnik ciśnienia atmosferycznego",
+          "pressure_type": "Typ czujnika ciśnienia",
+          "temperature_entity": "Czujnik temperatury",
+          "humidity_entity": "Czujnik wilgotności",
+          "forecast_engine": "Silnik prognozy",
+          "wind_speed_entity": "Czujnik prędkości wiatru (opcjonalnie)",
+          "wind_bearing_entity": "Czujnik kierunku wiatru (opcjonalnie)",
+          "rain_entity": "Czujnik deszczu (opcjonalnie)",
+          "illuminance_entity": "Czujnik natężenia światła (opcjonalnie)",
+          "uv_entity": "Czujnik indeksu UV (opcjonalnie)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfiguracja lokalnej stacji pogodowej",
+        "description": "Dostosuj opcjonalne czujniki, silnik prognozy i lokalną kalibrację barometryczną.",
+        "data": {
+          "pressure_type": "Typ czujnika ciśnienia",
+          "forecast_engine": "Silnik prognozy",
+          "wind_speed_entity": "Czujnik prędkości wiatru (opcjonalnie)",
+          "wind_bearing_entity": "Czujnik kierunku wiatru (opcjonalnie)",
+          "rain_entity": "Czujnik deszczu (opcjonalnie)",
+          "illuminance_entity": "Czujnik natężenia światła (opcjonalnie)",
+          "uv_entity": "Czujnik indeksu UV (opcjonalnie)",
+          "elevation": "Nadpisanie wysokości n.p.m. (opcjonalnie, domyślnie z HA)",
+          "pressure_min": "Minimalne ciśnienie Zambretti (n.p.m.)",
+          "pressure_max": "Maksymalne ciśnienie Zambretti (n.p.m.)",
+          "lux_sunny_threshold": "Próg natężenia światła dla bezchmurnego nieba",
+          "storm_drop_threshold": "Spadek ciśnienia dla alertu burzowego (w 3h)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pressure_range": "Maksymalne ciśnienie musi być co najmniej o 20 hPa wyższe od minimalnego."
+    }
+  },
+  "selector": {
+    "pressure_type": {
+      "options": {
+        "absolute": "Bezwzględne (ciśnienie stacji)",
+        "relative": "Względne (ciśnienie na poziomie morza)"
+      }
+    },
+    "forecast_engine": {
+      "options": {
+        "auto": "Automatyczny (Sager z wiatrem, w przeciwnym razie Zambretti)",
+        "zambretti": "Algorytm Zambretti",
+        "sager": "Algorytm Sagera"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "forecast": {
+        "name": "Prognoza",
+        "state": {
+          "settled_fine": "Stabilnie i pogodnie",
+          "fine_weather": "Ładna pogoda",
+          "becoming_fine": "Poprawa pogody",
+          "fine_becoming_less_settled": "Pogodnie, mniej stabilnie",
+          "fine_possible_showers": "Pogodnie, możliwe przelotne opady",
+          "fairly_fine_improving": "Dość pogodnie, poprawa",
+          "fairly_fine_possible_showers_early": "Dość pogodnie, początkowo możliwe przelotne opady",
+          "fairly_fine_showers_later": "Dość pogodnie, później przelotne opady",
+          "showery_early_improving": "Początkowo opady, potem poprawa",
+          "changeable_mending": "Zmiennie, ku poprawie",
+          "fairly_fine_showers_likely": "Dość pogodnie, prawdopodobne opady",
+          "rather_unsettled_clearing_later": "Dość niestabilnie, później przejaśnienia",
+          "unsettled_probably_improving": "Niestabilnie, możliwa poprawa",
+          "showery_bright_intervals": "Przelotne opady z przejaśnieniami",
+          "showery_becoming_more_unsettled": "Przelotne opady, coraz mniej stabilnie",
+          "changeable_some_rain": "Zmiennie, miejscami deszcz",
+          "unsettled_short_fine_intervals": "Niestabilnie, krótkie przejaśnienia",
+          "unsettled_rain_later": "Niestabilnie, później deszcz",
+          "unsettled_some_rain": "Niestabilnie, miejscami deszcz",
+          "mostly_very_unsettled": "Przeważnie bardzo niestabilnie",
+          "occasional_rain_worsening": "Okresowy deszcz, pogorszenie",
+          "rain_at_times_very_unsettled": "Okresami deszcz, bardzo niestabilnie",
+          "rain_at_frequent_intervals": "Częste opady deszczu",
+          "very_unsettled_rain": "Bardzo niestabilnie, deszcz",
+          "stormy_may_improve": "Burzowo, możliwa poprawa",
+          "stormy_much_rain": "Burzowo, ulewny deszcz",
+          "fair_cool": "Pogodnie i chłodno",
+          "fair_warm": "Pogodnie i ciepło",
+          "fair_improving": "Pogodnie, poprawa",
+          "fair_becoming_warmer": "Pogodnie, coraz cieplej",
+          "fair_clouds_increasing": "Pogodnie, wzrost zachmurzenia",
+          "cloudy_cool": "Pochmurno i chłodno",
+          "unsettled_clearing": "Niestabilnie, wkrótce przejaśnienia",
+          "unsettled_showers": "Niestabilnie z przelotnymi opadami",
+          "rain_likely": "Prawdopodobny deszcz",
+          "rain_and_wind": "Deszcz i silny wiatr",
+          "storm_approaching": "Nadciąga burza",
+          "gale_storm": "Wichura i silna burza"
+        }
+      },
+      "zambretti_forecast": {
+        "name": "Prognoza Zambretti",
+        "state": {
+          "settled_fine": "Stabilnie i pogodnie",
+          "fine_weather": "Ładna pogoda",
+          "becoming_fine": "Poprawa pogody",
+          "fine_becoming_less_settled": "Pogodnie, mniej stabilnie",
+          "fine_possible_showers": "Pogodnie, możliwe przelotne opady",
+          "fairly_fine_improving": "Dość pogodnie, poprawa",
+          "fairly_fine_possible_showers_early": "Dość pogodnie, początkowo możliwe przelotne opady",
+          "fairly_fine_showers_later": "Dość pogodnie, później przelotne opady",
+          "showery_early_improving": "Początkowo opady, potem poprawa",
+          "changeable_mending": "Zmiennie, ku poprawie",
+          "fairly_fine_showers_likely": "Dość pogodnie, prawdopodobne opady",
+          "rather_unsettled_clearing_later": "Dość niestabilnie, później przejaśnienia",
+          "unsettled_probably_improving": "Niestabilnie, możliwa poprawa",
+          "showery_bright_intervals": "Przelotne opady z przejaśnieniami",
+          "showery_becoming_more_unsettled": "Przelotne opady, coraz mniej stabilnie",
+          "changeable_some_rain": "Zmiennie, miejscami deszcz",
+          "unsettled_short_fine_intervals": "Niestabilnie, krótkie przejaśnienia",
+          "unsettled_rain_later": "Niestabilnie, później deszcz",
+          "unsettled_some_rain": "Niestabilnie, miejscami deszcz",
+          "mostly_very_unsettled": "Przeważnie bardzo niestabilnie",
+          "occasional_rain_worsening": "Okresowy deszcz, pogorszenie",
+          "rain_at_times_very_unsettled": "Okresami deszcz, bardzo niestabilnie",
+          "rain_at_frequent_intervals": "Częste opady deszczu",
+          "very_unsettled_rain": "Bardzo niestabilnie, deszcz",
+          "stormy_may_improve": "Burzowo, możliwa poprawa",
+          "stormy_much_rain": "Burzowo, ulewny deszcz"
+        }
+      },
+      "zambretti_code": {
+        "name": "Kod Zambretti"
+      },
+      "sager_forecast": {
+        "name": "Prognoza Sagera",
+        "state": {
+          "fair_cool": "Pogodnie i chłodno",
+          "fair_warm": "Pogodnie i ciepło",
+          "fair_improving": "Pogodnie, poprawa",
+          "fair_becoming_warmer": "Pogodnie, coraz cieplej",
+          "fair_clouds_increasing": "Pogodnie, wzrost zachmurzenia",
+          "cloudy_cool": "Pochmurno i chłodno",
+          "unsettled_clearing": "Niestabilnie, wkrótce przejaśnienia",
+          "unsettled_showers": "Niestabilnie z przelotnymi opadami",
+          "rain_likely": "Prawdopodobny deszcz",
+          "rain_and_wind": "Deszcz i silny wiatr",
+          "storm_approaching": "Nadciąga burza",
+          "gale_storm": "Wichura i silna burza"
+        }
+      },
+      "sea_level_pressure": {
+        "name": "Ciśnienie na poziomie morza"
+      },
+      "pressure_trend": {
+        "name": "Trend ciśnienia"
+      },
+      "pressure_trend_state": {
+        "name": "Stan trendu ciśnienia",
+        "state": {
+          "rising_rapidly": "Szybko rośnie",
+          "rising": "Rośnie",
+          "steady": "Stabilne",
+          "falling": "Spada",
+          "falling_rapidly": "Szybko spada"
+        }
+      },
+      "dew_point": {
+        "name": "Punkt rosy"
+      },
+      "apparent_temperature": {
+        "name": "Temperatura odczuwalna"
+      },
+      "wet_bulb_temperature": {
+        "name": "Temperatura mokrego termometru"
+      },
+      "absolute_humidity": {
+        "name": "Wilgotność bezwzględna"
+      },
+      "cloud_base": {
+        "name": "Szacowana podstawa chmur"
+      },
+      "comfort_level": {
+        "name": "Komfort termiczny",
+        "state": {
+          "freezing": "Mroźno",
+          "cold": "Zimno",
+          "cool": "Chłodno",
+          "comfortable": "Komfortowo",
+          "warm": "Ciepło",
+          "hot": "Gorąco",
+          "extreme_heat": "Ekstremalny upał"
+        }
+      }
+    },
+    "binary_sensor": {
+      "storm_alert": {
+        "name": "Alert burzowy"
+      },
+      "frost_risk": {
+        "name": "Ryzyko przymrozku"
+      },
+      "fog_risk": {
+        "name": "Ryzyko mgły"
+      }
+    }
+  }
+}
