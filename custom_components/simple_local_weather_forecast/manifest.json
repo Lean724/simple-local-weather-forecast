@@ -1,6 +1,7 @@
 {
   "domain": "simple_local_weather_forecast",
   "name": "Simple Local Weather Forecast",
+  "after_dependencies": ["recorder"],
   "codeowners": ["@Lean724"],
   "config_flow": true,
   "documentation": "https://github.com/Lean724/simple-local-weather-forecast",
